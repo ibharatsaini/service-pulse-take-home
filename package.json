@@ -2,6 +2,16 @@
   "name": "service-pulse",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js", "test": "node --test" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node start.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "esbuild": "0.27.7",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  }
 }

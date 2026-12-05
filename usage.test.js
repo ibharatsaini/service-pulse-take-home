@@ -25,7 +25,7 @@ test('serves the dashboard and filters normalized data by inclusive dates and se
   const get = path => fetch(origin + path);
   const page = await get('/');
   assert.equal(page.status, 200);
-  assert.match(await page.text(), /Usage overview/);
+  assert.match(await page.text(), /Service health/);
   const dataset = await (await get('/api/usage')).json();
   assert.equal(dataset.services.length, 8);
   assert.equal(dataset.rows.length, 239);

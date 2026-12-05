@@ -9,7 +9,7 @@ const bounds = { from: rows[0]?.date ?? null, to: rows.at(-1)?.date ?? null };
 const assets = {
   '/': ['index.html', 'text/html'],
   '/styles.css': ['styles.css', 'text/css'],
-  '/dashboard.js': ['dashboard.js', 'text/javascript'],
+  '/dashboard.js': ['react.bundle.js', 'text/javascript'],
 };
 
 function send(res, status, type, body) {
@@ -38,11 +38,11 @@ function handle(req, res) {
   send(res, 200, type, fs.readFileSync(path.join(__dirname, 'public', file)));
 }
 
-if (require.main === module) {
+function start() {
   const port = Number(process.env.PORT || 3000);
   http.createServer(handle).listen(port, '127.0.0.1', () => {
     console.log('Service Pulse is running at http://127.0.0.1:' + port);
   });
 }
 
-module.exports = { handle };
+module.exports = { handle, start };

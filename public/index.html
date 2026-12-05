@@ -3,45 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Service Pulse · Usage overview</title>
+  <title>Service health · Service Pulse</title>
   <link rel="stylesheet" href="/styles.css">
   <script src="/dashboard.js" defer></script>
 </head>
-<body>
-  <header class="top"><div class="shell brand"><span class="mark" aria-hidden="true">↗</span> Service Pulse <span class="brand-note">Operations</span></div></header>
-  <main class="shell">
-    <header class="intro">
-      <div><h1>Usage overview</h1><p>Review reliability, traffic, and spend across your services.</p></div>
-      <p id="coverage" class="coverage">Loading dataset…</p>
-    </header>
-    <form id="filters" aria-label="Filter usage">
-      <label>Service<select name="service" id="service"><option value="">All services</option></select></label>
-      <label>From<input type="date" name="from"></label>
-      <label>To<input type="date" name="to"></label>
-      <button type="submit">Apply filters</button>
-      <button type="reset" class="secondary">Reset</button>
-    </form>
-    <p id="status" role="status" class="status">Loading usage…</p>
-    <div id="results" hidden>
-      <section class="metrics" aria-label="Key metrics">
-        <article><h2>Error rate</h2><strong id="rate">—</strong><p id="errors"></p></article>
-        <article><h2>Total requests</h2><strong id="volume">—</strong><p id="observations"></p></article>
-        <article><h2>Recorded spend</h2><strong id="spend">—</strong><p id="cost-note"></p></article>
-      </section>
-      <aside id="insight" class="insight" hidden></aside>
-      <section class="panel">
-        <div class="section-head"><h2>Daily error rate</h2><p>Errors ÷ requests per day</p></div>
-        <div id="chart" class="chart"></div>
-      </section>
-      <section class="panel">
-        <div class="section-head"><h2>Service breakdown</h2><p>Highest error rate first</p></div>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Service</th><th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">Error rate</th><th scope="col">Peak daily p95</th><th scope="col">Recorded spend</th><th scope="col">Days reported</th></tr></thead>
-          <tbody id="services"></tbody>
-        </table></div>
-      </section>
-      <details><summary>Dataset quality</summary><p id="quality"></p></details>
-    </div>
-  </main>
-</body>
+<body><div id="root"></div></body>
 </html>
