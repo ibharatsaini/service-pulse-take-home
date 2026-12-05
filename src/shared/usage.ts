@@ -157,6 +157,20 @@ export function cleanUsage(input: unknown[], requested: Record<string, unknown> 
 export type CleanedUsage = ReturnType<typeof cleanUsage>;
 export interface Filters { service?: string; from?: string; to?: string; search?: string; }
 
+export const invalidRange = 'Enter a valid inclusive date range (YYYY-MM-DD).';
+
+export function parseFilters(query: Record<string, unknown>): Filters | null {
+  const { from, to, service, search } = query;
+  if ((from !== undefined && !isDay(from)) || (to !== undefined && !isDay(to)) ||
+    (typeof from === 'string' && typeof to === 'string' && from > to)) return null;
+  return {
+    from: typeof from === 'string' ? from : undefined,
+    to: typeof to === 'string' ? to : undefined,
+    service: typeof service === 'string' ? service : undefined,
+    search: typeof search === 'string' ? search : undefined,
+  };
+}
+
 export function filterUsage(data: CleanedUsage, filters: Filters) {
   const query = filters.search?.trim().toLowerCase() ?? '';
   const service = filters.service?.trim().toLowerCase();

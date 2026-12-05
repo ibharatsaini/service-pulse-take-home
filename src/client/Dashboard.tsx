@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { defaults, isDay, parsePolicies, type Policies } from '../shared/usage.js';
 import { metrics, type Finding, type Metric, type Summary } from '../shared/summary.js';
 import { dollars, exactDollars, formatMetric, integer, metricLabel, millis, percent } from './format.js';
+import { loadSummary } from './load-summary.js';
 import { hasOverrides, Quality } from './Quality.js';
 import { Sparkline, Trend } from './Trend.js';
 
@@ -155,12 +156,7 @@ export function Dashboard() {
     const controller = new AbortController();
     async function load() {
       try {
-        const response = await fetch('/api/summary' + (query ? '?' + query : ''), { signal: controller.signal });
-        if (!response.ok) {
-          const body = await response.json().catch(() => null);
-          throw new Error(body?.error ?? ('HTTP ' + response.status));
-        }
-        const data: Summary = await response.json();
+        const data = await loadSummary(query, controller.signal);
         if (controller.signal.aborted) return;
         setLastData(data);
         setResult({ query, data });

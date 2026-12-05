@@ -9,6 +9,7 @@
     "start": "node scripts/start.mjs",
     "test": "vitest run",
     "build": "tsc --noEmit && vite build && tsc -p tsconfig.server.json",
+    "build:pages": "tsc --noEmit && vite build --mode pages",
     "dev": "concurrently --kill-others npm:dev:api npm:dev:client",
     "dev:api": "tsx watch src/server/index.ts",
     "dev:client": "vite"

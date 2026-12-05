@@ -2,6 +2,12 @@
 
 A morning dashboard for reliability, latency, and spend across eight services. Open **Needs attention** first, then select a finding to investigate its service.
 
+## Open online
+
+Open the [live dashboard](https://ibharatsaini.github.io/service-pulse-take-home/) from your browser. The hosted build calculates results locally from the bundled dataset. To run the Fastify API, use the local command below.
+
+GitHub Actions tests and publishes the site on each push to `main`. After committing changes, deploy them with `git push origin HEAD:main`.
+
 ## Run locally
 
 Use Node.js 20 or newer with npm. Run `npm start` and open [Service Pulse](http://127.0.0.1:3000/). The command installs locked dependencies when needed, type-checks and builds the client and server, and serves both on one port. The first run needs npm registry access or a populated package cache.
@@ -47,7 +53,7 @@ Issue counts are dataset-wide. Coverage in the service table reflects the curren
 
 ## Verification
 
-Twelve Vitest tests cover the cleaning rules, all four overrides, invalid inputs, weekday coverage, the real dataset, both API endpoints, and a React component check for filters, policies, and URL restoration. While checking combined policies, I found that dropping a row with missing latency could make a service appear eligible for reassignment. I fixed eligibility to use source-row presence and added a regression assertion. I also ran `npm start` from a clean copy and confirmed it installed dependencies and served the page, bundle, and API on one port.
+Thirteen Vitest tests cover the hosted build, the cleaning rules, all four overrides, invalid inputs, weekday coverage, the real dataset, both API endpoints, and a React component check for filters, policies, and URL restoration. While checking combined policies, I found that dropping a row with missing latency could make a service appear eligible for reassignment. I fixed eligibility to use source-row presence and added a regression assertion. I also ran `npm start` from a clean copy and confirmed it installed dependencies and served the page, bundle, and API on one port.
 
 I started the production app and exercised finding clicks, service and region filtering, inclusive dates, reversed dates, the empty state, all four cleanup dropdowns, the chart switch, sorting, and URL restoration in the browser. The default displayed **0.38%** errors, approximately **151 ms** weighted p95, and **$16,713** recorded spend. It flagged `search` for errors (**0.84% → 2.70%**) and latency (**336 ms → 1,105 ms**), with no `web-gateway` spend flag. Keeping the duplicate used 240 rows, dropping the missing latency rows used 237, and reassigning the clash restored the missing service-day. Taking the absolute cost raised displayed spend to $16,844 while keeping the same row count. I also checked the chart's keyboard-accessible daily values, the layout at 360 px, and the Vite development proxy.
 
